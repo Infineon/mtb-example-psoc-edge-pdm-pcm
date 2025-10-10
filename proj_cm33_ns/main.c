@@ -149,9 +149,11 @@ int main(void)
 
     /* Clear GPIO and NVIC interrupt before initializing to avoid false triggering. */
     Cy_GPIO_ClearInterrupt(CYBSP_USER_BTN_PORT, CYBSP_USER_BTN_PIN);
-    Cy_GPIO_ClearInterrupt(CYBSP_USER_BTN2_PORT, CYBSP_USER_BTN2_PIN);
     NVIC_ClearPendingIRQ(CYBSP_USER_BTN1_IRQ);
-    NVIC_ClearPendingIRQ(CYBSP_USER_BTN2_IRQ);
+    #if defined(CYBSP_USER_BTN2_ENABLED)
+        Cy_GPIO_ClearInterrupt(CYBSP_USER_BTN2_PORT, CYBSP_USER_BTN2_PIN);
+        NVIC_ClearPendingIRQ(CYBSP_USER_BTN2_IRQ);
+    #endif
 
     /* Initialize retarget-io */
     init_retarget_io();
