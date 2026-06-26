@@ -30,4 +30,6 @@ The calculated volume is sent over the UART. Use a terminal program on your PC t
 
 ![](../images/flowchart.svg)
 
+> **Note:** The KIT_PSE84_HMI supports four PDM microphones. However, this code example is configured to utilize only two microphones.
+
 <br>
